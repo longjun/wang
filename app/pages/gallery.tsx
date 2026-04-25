@@ -5,7 +5,10 @@ import { getGalleryImages } from "~/lib/gallery";
 export function meta(_args: Route.MetaArgs) {
   return [
     { title: "Gallery - Longjun.Wang" },
-    { name: "description", content: "a collection of moments shaped by light, patience, and attention." },
+    {
+      name: "description",
+      content: "a collection of moments shaped by light, patience, and attention.",
+    },
   ];
 }
 
