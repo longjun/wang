@@ -2,6 +2,14 @@
 .env
 /node_modules/
 
-# React Router
+# React Router / static build
 /.react-router/
 /build/
+
+# Fumadocs generated content types
+/.source/
+
+# Generated gallery assets
+/public/gallery/
+# Legacy/generated gallery blur images
+/content/gallery/blur/
