@@ -171,3 +171,22 @@ bun run format
 ## Gallery 图片
 
 图片放在 `content/gallery`，支持 `avif/jpeg/jpg/png/webp`。文件名会作为图片 alt 文本来源。
+
+## 文章图片
+
+文章图片原图放在 `content/blog` 的文章目录中，支持 `avif/jpeg/jpg/png/webp`。
+
+示例：
+
+```txt
+content/blog/books-2025/index.mdx
+content/blog/books-2025/cover.jpg
+```
+
+在 MDX 中使用 `ArticleImage`：
+
+```mdx
+<ArticleImage src="./cover.jpg" alt="图片描述" caption="Photo by Philo" />
+```
+
+`bun run build:blog-images` 会生成 `300/720/960/1200/2000` 宽度的 WebP 图片到 `public/images/blog`。

@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import type { Route } from "./+types/blog";
+import { getMDXComponents } from "~/components/mdx";
 import { getBlogPost } from "~/lib/blog";
 
 export function meta({ params }: Route.MetaArgs) {
@@ -48,7 +49,7 @@ export default function BlogPost({ params }: Route.ComponentProps) {
         </header>
 
         <div className="prose-content">
-          <MDXContent />
+          <MDXContent components={getMDXComponents()} />
         </div>
       </article>
     </>

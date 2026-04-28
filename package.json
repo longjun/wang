@@ -3,16 +3,18 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "bun run build:gallery && react-router build",
-    "dev": "bun run build:gallery && react-router dev",
+    "build": "bun run build:images && react-router build",
+    "dev": "bun run build:images && react-router dev",
     "start": "vite preview --outDir build/client",
-    "typecheck": "bun run build:gallery && react-router typegen && tsc",
+    "typecheck": "bun run build:images && react-router typegen && tsc",
     "postinstall": "fumadocs-mdx",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
-    "build:gallery": "bun run scripts/build-gallery.ts"
+    "build:images": "bun run build:gallery && bun run build:blog-images",
+    "build:gallery": "bun run scripts/build-gallery.ts",
+    "build:blog-images": "bun run scripts/build-blog-images.ts"
   },
   "dependencies": {
     "@react-router/node": "7.14.0",

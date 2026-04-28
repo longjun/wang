@@ -31,19 +31,49 @@ body {
 }
 
 .prose-content {
+  --content-width: 720px;
+  --container-width: 1200px;
+  --gap: 1.5rem;
+  --main: min(var(--content-width), calc(100% - var(--gap) * 2));
+  --wide: minmax(0, calc((var(--container-width) - var(--content-width)) / 2));
+  --full: minmax(var(--gap), 1fr);
+  display: grid;
+  grid-template-columns:
+    [full-start] var(--full) [wide-start] var(--wide) [main-start] var(--main)
+    [main-end] var(--wide) [wide-end] var(--full) [full-end];
+  margin-inline: calc(50% - 50vw);
+  width: 100vw;
   @apply text-base leading-8 text-gray-800 dark:text-gray-200;
 }
 
-.prose-content h2 {
-  @apply mb-4 mt-10 text-base font-semibold tracking-tight text-gray-950 dark:text-gray-50;
+.prose-content > * {
+  grid-column: main-start / main-end;
+  margin-bottom: 0;
+  margin-top: 0;
+  min-width: 0;
 }
 
-.prose-content p {
-  @apply my-5;
+.prose-content > * + * {
+  margin-bottom: 0;
+  margin-top: calc(1.6em * var(--content-spacing-multiplier, 1));
+}
+
+.prose-content > .article-image,
+.prose-content > .kg-width-wide {
+  grid-column: wide-start / wide-end;
+}
+
+.prose-content > .kg-width-full {
+  grid-column: full-start / full-end;
+}
+
+.prose-content h2 {
+  --content-spacing-multiplier: 1.5;
+  @apply text-base font-semibold tracking-tight text-gray-950 dark:text-gray-50;
 }
 
 .prose-content ul {
-  @apply my-5 space-y-2 pl-6;
+  @apply space-y-2 pl-6;
 }
 
 .prose-content li::marker {
@@ -54,12 +84,24 @@ body {
   @apply text-blue-600 underline underline-offset-4 dark:text-blue-400;
 }
 
+.prose-content .article-image {
+  --content-spacing-multiplier: 1.5;
+}
+
+.prose-content .article-image img {
+  @apply w-full rounded-xl;
+}
+
+.prose-content .article-image figcaption {
+  @apply mt-2 truncate text-center text-xs leading-5 text-gray-500 dark:text-gray-400;
+}
+
 .prose-content code {
   @apply rounded font-code bg-gray-100 px-1.5 py-0.5 text-base dark:bg-gray-900;
 }
 
 .prose-content pre.shiki {
-  @apply my-6 overflow-x-auto rounded-xl p-4 leading-6;
+  @apply overflow-x-auto rounded-xl p-4 leading-6;
   font-size: 12px;
 }
 

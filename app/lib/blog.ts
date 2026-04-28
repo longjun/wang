@@ -1,4 +1,9 @@
 import type { ComponentType } from "react";
+import type { MDXComponents } from "mdx/types";
+
+type BlogContentProps = {
+  components?: MDXComponents;
+};
 
 type BlogFrontmatter = {
   title: string;
@@ -7,7 +12,7 @@ type BlogFrontmatter = {
 };
 
 type BlogModule = {
-  default: ComponentType;
+  default: ComponentType<BlogContentProps>;
   frontmatter: BlogFrontmatter;
 };
 
@@ -18,7 +23,7 @@ export type BlogPost = {
   title: string;
   date?: Date;
   description?: string;
-  Content: ComponentType;
+  Content: ComponentType<BlogContentProps>;
 };
 
 const modules = import.meta.glob<BlogModule>("../../content/blog/**/*.{md,mdx}", {

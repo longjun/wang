@@ -11,5 +11,7 @@
 
 # Generated gallery assets
 /public/gallery/
+# Generated blog image assets
+/public/images/blog/
 # Legacy/generated gallery blur images
 /content/gallery/blur/

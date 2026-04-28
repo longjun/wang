@@ -70,3 +70,34 @@ bun run build
 ## Gallery 图片
 
 图片放在 `content/gallery`，支持 `avif/jpeg/jpg/png/webp`。文件名会作为图片 alt 文本来源。
+
+## 文章图片
+
+文章图片原图放在 `content/blog` 的文章目录中，例如：
+
+```txt
+content/blog/books-2025/index.mdx
+content/blog/books-2025/cover.jpg
+```
+
+在 MDX 中使用：
+
+```mdx
+<ArticleImage
+  src="./cover.jpg"
+  alt="分享 12 本好书：2025 年读过的高分书单"
+  caption="Photo by Philo"
+/>
+```
+
+`src` 推荐使用相对路径，也可以继续使用 `/images/blog/books-2025/cover.jpg` 这种绝对路径。
+
+构建或开发启动时会自动生成：
+
+```txt
+public/images/blog/books-2025/cover-w300.webp
+public/images/blog/books-2025/cover-w720.webp
+public/images/blog/books-2025/cover-w960.webp
+public/images/blog/books-2025/cover-w1200.webp
+public/images/blog/books-2025/cover-w2000.webp
+```
